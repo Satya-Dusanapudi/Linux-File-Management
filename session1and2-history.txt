@@ -1,0 +1,139 @@
+Practicing Linux commands
+
+[ec2-user@ip-172-31-29-87 ~]$ echo hi
+hi
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt
+https://github.com/daws-76s/notes/blob/master/session-02.txt
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d f1
+cut: the delimiter must be a single character
+Try 'cut --help' for more information.
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d / -f1
+https:
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d / -f2
+
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d / -f3
+github.com
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d / -f4
+daws-76s
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | cut -d / -f5
+notes
+[ec2-user@ip-172-31-29-87 ~]$ awk --help
+Usage: awk [POSIX or GNU style options] -f progfile [--] file ...
+Usage: awk [POSIX or GNU style options] [--] 'program' file ...
+POSIX options:          GNU long options: (standard)
+        -f progfile             --file=progfile
+        -F fs                   --field-separator=fs
+        -v var=val              --assign=var=val
+Short options:          GNU long options: (extensions)
+        -b                      --characters-as-bytes
+        -c                      --traditional
+        -C                      --copyright
+        -d[file]                --dump-variables[=file]
+        -D[file]                --debug[=file]
+        -e 'program-text'       --source='program-text'
+        -E file                 --exec=file
+        -g                      --gen-pot
+        -h                      --help
+        -i includefile          --include=includefile
+        -l library              --load=library
+        -L[fatal|invalid|no-ext]        --lint[=fatal|invalid|no-ext]
+        -M                      --bignum
+        -N                      --use-lc-numeric
+        -n                      --non-decimal-data
+        -o[file]                --pretty-print[=file]
+        -O                      --optimize
+        -p[file]                --profile[=file]
+        -P                      --posix
+        -r                      --re-interval
+        -s                      --no-optimize
+        -S                      --sandbox
+        -t                      --lint-old
+        -V                      --version
+
+To report bugs, see node `Bugs' in `gawk.info'
+which is section `Reporting Problems and Bugs' in the
+printed version.  This same information may be found at
+https://www.gnu.org/software/gawk/manual/html_node/Bugs.html.
+PLEASE do NOT try to report bugs by posting in comp.lang.awk,
+or by using a web forum such as Stack Overflow.
+
+gawk is a pattern scanning and processing language.
+By default it reads standard input and writes standard output.
+
+Examples:
+        awk '{ sum += $1 }; END { print sum }' file
+        awk -F: '{ print $1 }' /etc/passwd
+[ec2-user@ip-172-31-29-87 ~]$ ^C
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F: '{ print 1F}'
+1
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F: '{ print $1F}'
+https
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F: '{ print $3F}'
+
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F: '{ print $5F}'
+
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F: '{ print $2F}'
+//github.com/daws-76s/notes/blob/master/session-02.txt
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $2F}'
+
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $1F}'
+https:
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $2F}'
+
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $3F}'
+github.com
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $5F}'
+notes
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $nF}'
+https://github.com/daws-76s/notes/blob/master/session-02.txt
+[ec2-user@ip-172-31-29-87 ~]$ echo https://github.com/daws-76s/notes/blob/master/session-02.txt | awk -F / '{ print $NF}'
+session-02.txt
+[ec2-user@ip-172-31-29-87 ~]$ echo passwd | awk -F : '{print $1F}'
+passwd
+[ec2-user@ip-172-31-29-87 ~]$ head -n 1 passwd
+root:x:0:0:root:/root:/bin/bash
+[ec2-user@ip-172-31-29-87 ~]$ head -n 5 passwd
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+[ec2-user@ip-172-31-29-87 ~]$ cat passwd | head -n 7
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+sync:x:5:0:sync:/sbin:/bin/sync
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown
+[ec2-user@ip-172-31-29-87 ~]$ cat passwd | tail -n 3
+ec2-user:x:1000:1000:EC2 Default User:/home/ec2-user:/bin/bash
+devops
+DEVOPS
+[ec2-user@ip-172-31-29-87 ~]$ Read from remote host 3.89.38.218: Connection reset by peer
+Connection to 3.89.38.218 closed.
+client_loop: send disconnect: Connection reset by peer
+
+   
+
+ 1  vim passwd
+    2  cp passwd passwd-1
+    3  vim passwd-1
+    4  cat passwd-1
+    5  vim passwd-1
+    6  vim satya
+    7  vim passwd-1
+    8  sudo cp /etc/ssh/sshd_config sshd_config
+    9  ls
+   10  sudo chown ec2-user:ec2-user sshd_config
+   11  ls -l sshd_config
+   12  pwd
+   13  ls
+   14  cp sshd_config ~sshd_config
+   15  ls
+   16  vim ~sshd_config
+   17  vim passwd-1
+   18  vim ~sshd_config
+   19  vim passwd-1
+   20  history
+   21  history > session1and2-history.txt
